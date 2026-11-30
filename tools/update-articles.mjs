@@ -2,8 +2,8 @@
 //
 //   npm run update
 //
-// A scheduled GitHub Action runs this for you (see .github/workflows/update-articles.yml), so a new
-// Substack post shows up on the site by itself. Browsers are not allowed to read the Substack feed
+// A scheduled GitHub Action tries this (see .github/workflows/update-articles.yml), but Substack refuses
+// GitHub's servers (403), so run it on your own laptop after a new post and push data/articles.js. Browsers are not allowed to read the Substack feed
 // directly, which is why this runs on a server instead of in the page.
 //
 // No packages needed: Node 18 or newer.

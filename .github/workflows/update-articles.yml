@@ -20,7 +20,18 @@ jobs:
         with:
           node-version: 22
       - name: Read the Substack feed
-        run: node tools/update-articles.mjs
+        # Substack answers 403 to GitHub's servers (tested 30 Nov 2026: every way of asking was refused),
+        # so a 403 is a notice, not a failure. Any other error still fails the run.
+        run: |
+          set +e
+          node tools/update-articles.mjs > "$RUNNER_TEMP/feed.txt" 2>&1
+          code=$?
+          cat "$RUNNER_TEMP/feed.txt"
+          if [ "$code" -ne 0 ] && grep -q 'answered 403' "$RUNNER_TEMP/feed.txt"; then
+            echo '::notice::Substack refused GitHub (403). On the laptop run: npm run update, then push data/articles.js.'
+            exit 0
+          fi
+          exit "$code"
       - name: Save and publish if there is something new
         env:
           GH_TOKEN: ${{ github.token }}

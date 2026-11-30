@@ -12,13 +12,14 @@ npm run update   # pull the latest posts from Substack now
 
 Or just open `index.html` in a browser.
 
-## New Substack posts appear by themselves
+## New Substack posts: refresh the list after posting
 
 Browsers are not allowed to read the Substack feed directly, so the site does not ask Substack every time someone visits. Instead:
 
 1. `tools/update-articles.mjs` reads `https://projecthealthbridge.substack.com/feed` and writes `data/articles.js` (title, link, date, author, category).
 2. The pages load `data/articles.js`, so the home page, the Articles page and the three category pages all update together.
-3. `.github/workflows/update-articles.yml` runs step 1 **every 6 hours** on GitHub, saves the file if there is something new, and asks GitHub Pages to rebuild. So a new post shows up on the site within about six hours, with nobody touching anything. To see it sooner: GitHub > Actions > "Update articles from Substack" > Run workflow.
+3. `.github/workflows/update-articles.yml` runs step 1 every 6 hours on GitHub, **but Substack refuses GitHub's servers (answer 403; tested 30 Nov 2026, every way of asking was refused), so this run does nothing today** and is shown as a notice, not a failure. If Substack ever lifts the block it works by itself again.
+4. **So after a new Substack post, refresh the list from the laptop:** run `npm run update` in this folder, check that `data/articles.js` shows the new post, then commit and push `data/articles.js`. The site updates within a minute or two. (Ask Claude: it does this and runs the security check first.)
 
 This needs the site to be on GitHub Pages in a GitHub repository (see below). Running `npm run update` yourself works anywhere.
 
@@ -117,7 +118,7 @@ The join buttons go to Substack's plain email box (`subscribe?simple=true`), whi
 
 ## Which Substack posts show up where
 
-Every post on the Substack feed is published to the Articles page automatically (every 6 hours), whatever its title. The title only decides an extra label, read from words anywhere in it: *literature review*, *systematic review*, *research paper* (also shown on the Papers page); *MythBuster* / *Myth of the Week*; *Interview with ...*; *Case of the month*; *Guest post ...*. To set the label yourself for one post, add `"the-end-of-the-post-link": "Literature review"` to `data/categories.json`.
+Every post on the Substack feed is published to the Articles page once the list is refreshed (see above), whatever its title. The title only decides an extra label, read from words anywhere in it: *literature review*, *systematic review*, *research paper* (also shown on the Papers page); *MythBuster* / *Myth of the Week*; *Interview with ...*; *Case of the month*; *Guest post ...*. To set the label yourself for one post, add `"the-end-of-the-post-link": "Literature review"` to `data/categories.json`.
 
 ## Who can publish
 
