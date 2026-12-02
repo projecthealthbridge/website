@@ -243,6 +243,26 @@
     cards.forEach(function (c) { box.appendChild(c.node) })
   })
 
+  /* Build Log: one entry a week from data/buildlog.js (tried, what happened, what changed, what is next), newest first.
+     With none yet, the "coming soon" note shows. Text is written with textContent, so nothing typed can run as code. */
+  document.querySelectorAll('[data-buildlog]').forEach(function (box) {
+    var entries = ((window.HB_BUILDLOG || {}).entries || []).slice().sort(function (a, b) { return b.date.localeCompare(a.date) })
+    var soon = document.querySelector('[data-buildlog-empty]')
+    if (entries.length === 0) { box.hidden = true; return }
+    if (soon) soon.hidden = true
+    entries.forEach(function (e) {
+      var kids = e.title
+        ? [el('div', { class: 'w-meta' }, [el('time', { datetime: e.date, text: 'Week of ' + niceDate(e.date) })]), el('h2', { text: e.title })]
+        : [el('h2', { text: 'Week of ' + niceDate(e.date) })] // no title: the week is the heading, shown once
+      if (e.author) kids.push(el('p', { class: 'row-by', text: 'By ' + e.author }))
+      ;[['tried', 'What we tried'], ['happened', 'What happened'], ['changed', 'What we changed']].forEach(function (f) {
+        if (e[f[0]]) kids.push(el('h3', { text: f[1] }), el('p', { text: e[f[0]] }))
+      })
+      if (e.next) kids.push(el('div', { class: 'remember' }, [el('b', { text: 'What is next' }), el('p', { text: e.next })]))
+      box.appendChild(el('article', { class: 'weekly' }, kids))
+    })
+  })
+
   /* Glossary: A to Z, with a search box and category tabs. */
   var gloss = document.querySelector('[data-glossary]')
   if (gloss) {
