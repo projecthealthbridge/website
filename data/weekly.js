@@ -22,6 +22,25 @@
 window.HB_WEEKLY = {
   entries: [
     {
+      date: '2026-12-02',
+      title: 'MythBuster: Heart attacks and cardiac arrests are the same thing',
+      author: 'Anirudh Shukla',
+      topic: 'Cardiology',
+      claim: 'Heart attacks and cardiac arrests are the same thing.',
+      verdict: 'Myth',
+      points: [
+        'A heart attack happens when blood flow to the heart is blocked, so it is a circulation problem. The heart usually keeps beating.',
+        'Sudden cardiac arrest happens when an irregular heartbeat makes the heart suddenly stop beating, so it is an electrical problem.',
+        'A heart attack is a common cause of cardiac arrest, but many heart attacks do not cause it right away, and cardiac arrest does not directly cause a heart attack.',
+      ],
+      remember: 'Heart attack: chest pain or pressure, so call emergency services, even if unsure. Cardiac arrest: the person collapses and has no pulse, so call, start CPR and use an AED if one is available.',
+      slides: ['assets/weekly/heart-attack-vs-cardiac-arrest/1.png', 'assets/weekly/heart-attack-vs-cardiac-arrest/2.png', 'assets/weekly/heart-attack-vs-cardiac-arrest/3.png', 'assets/weekly/heart-attack-vs-cardiac-arrest/4.png', 'assets/weekly/heart-attack-vs-cardiac-arrest/5.png', 'assets/weekly/heart-attack-vs-cardiac-arrest/6.png', 'assets/weekly/heart-attack-vs-cardiac-arrest/7.png', 'assets/weekly/heart-attack-vs-cardiac-arrest/8.png', 'assets/weekly/heart-attack-vs-cardiac-arrest/9.png'],
+      sources: [
+        { label: 'American Heart Association. Heart Attack and Sudden Cardiac Arrest: How Are They Different?', url: 'https://www.heart.org/en/health-topics/heart-attack/about-heart-attacks/heart-attack-or-sudden-cardiac-arrest-how-are-they-different' },
+        { label: 'Cleveland Clinic Health Essentials (2026). What’s the difference between sudden cardiac arrest and a heart attack?', url: 'https://health.clevelandclinic.org/whats-the-difference-between-sudden-cardiac-arrest-and-a-heart-attack' },
+      ],
+    },
+    {
       date: '2026-11-25',
       title: 'MythBuster: You can multitask',
       author: 'Anirudh Shukla',

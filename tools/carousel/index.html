@@ -208,6 +208,8 @@
         { name: 'verdict', label: 'Verdict', kind: 'select', options: ['Myth', 'Partly true', 'True', 'Not proven'] },
         { name: 'truth', label: 'The short answer (verdict slide)', kind: 'area', help: 'Plain language. One or two sentences, about 25 words.' },
         { name: 'terms', label: 'Words to know (optional, one per line as: word: meaning)', kind: 'area', help: 'Two or three words a reader might not know. Keep each meaning to one short sentence.' },
+        { name: 'explainhead', label: 'Extra "how it works" slide: big phrase (optional, 8 words or fewer)', kind: 'text', max: 60, help: 'Use it when something in the verdict needs explaining. Comes before the evidence slides.' },
+        { name: 'explain', label: 'Extra "how it works" slide: text (optional)', kind: 'area', help: 'Plain language, about 40 words, only facts from your two sources.' },
         { name: 'headline1', label: 'Big phrase for evidence slide 1 (optional, 8 words or fewer)', kind: 'text', max: 60 },
         { name: 'evidence1', label: 'Evidence slide 1 (optional)', kind: 'area', help: 'One finding, plain language, about 40 words.' },
         { name: 'headline2', label: 'Big phrase for evidence slide 2 (optional, 8 words or fewer)', kind: 'text', max: 60 },
@@ -716,7 +718,8 @@
       else if (s.verdict === 'True') { ctx.beginPath(); ctx.moveTo(-56, 4); ctx.lineTo(-18, 44); ctx.lineTo(58, -44); ctx.stroke() }
       else { ctx.font = '700 150px ' + SANS; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('?', 0, 6); ctx.textAlign = 'left' }
       ctx.restore()
-      fits = paragraph(ctx, s.text, PAD, 490, { w: inner.w, h: 600, max: 62, min: 36, weight: '400', family: SERIF, lh: 1.25 }, t.ink).fits
+      if (s.points) fits = list(ctx, t, s.points, PAD, 490, { w: inner.w, h: 600, max: 56, min: 36, lh: 1.25 }, false)
+      else fits = paragraph(ctx, s.text, PAD, 490, { w: inner.w, h: 600, max: 62, min: 36, weight: '400', family: SERIF, lh: 1.25 }, t.ink).fits
     } else if (s.kind === 'end') {
       ctx.fillStyle = t.ink; ctx.font = '400 118px ' + SERIF; ctx.textBaseline = 'top'
       ctx.fillText(s.heading[0], PAD, 250); ctx.fillText(s.heading[1], PAD, 250 + 124)
@@ -874,9 +877,11 @@
       if (v.myth.trim() && src.length < 2) notes.push('A MythBuster needs two sources you have checked yourself. You have ' + src.length + '.')
       longWords([v.truth].filter(Boolean), 3, notes, 55)
       var out = [{ kind: 'cover', label: 'MythBuster, ' + v.category, text: v.myth ? '“' + v.myth.trim() + '”' : 'The myth goes here', by: '', deco: TOPIC[v.category] ? 'topic:' + v.category : 'trace' }]
-      out.push({ kind: 'verdict', verdict: v.verdict, text: v.truth.trim() || 'What the evidence shows goes here.' })
+      var truthLines = v.truth.split('\n').map(function (l) { return l.trim() }).filter(Boolean) // several lines = points (e.g. when two things are compared)
+      out.push({ kind: 'verdict', verdict: v.verdict, text: v.truth.trim() || 'What the evidence shows goes here.', points: truthLines.length > 1 ? truthLines : null })
       var terms = v.terms.split('\n').map(function (l) { return l.trim() }).filter(Boolean).slice(0, 4).map(function (l) { var i = l.indexOf(':'); return i > 0 ? { who: l.slice(0, i).trim(), title: l.slice(i + 1).trim() } : { who: '', title: l } })
       if (terms.length) out.push({ kind: 'terms', label: 'Words to know', items: terms })
+      if (v.explain && v.explain.trim()) out.push({ kind: v.explainhead.trim() ? 'evidence' : 'text', label: 'How it works', head: v.explainhead.trim(), text: v.explain.trim() })
       var ev = [v.evidence1, v.evidence2].filter(function (e) { return e.trim() })
       longWords(ev, 3, notes, 55)
       var heads = [v.headline1, v.headline2].filter(function (h, i) { return [v.evidence1, v.evidence2][i].trim() })
@@ -884,7 +889,9 @@
       var tl = v.timeline.split('\n').map(function (l) { return l.trim() }).filter(Boolean).slice(0, 3).map(function (l) { var i = l.indexOf(':'); return i > 0 ? { who: l.slice(0, i).trim(), title: l.slice(i + 1).trim() } : { who: '', title: l } })
       if (v.origin.trim() && tl.length) out.push({ kind: 'origin', label: 'Where it came from', text: v.origin.trim(), items: tl })
       else if (v.origin.trim()) out.push({ kind: 'text', label: 'Where it came from', text: v.origin.trim() })
-      if (v.takeaway.trim()) out.push({ kind: 'text', label: 'What to remember', text: v.takeaway.trim() })
+      var tkLines = v.takeaway.split('\n').map(function (l) { return l.trim() }).filter(Boolean) // several lines = points
+      if (tkLines.length > 1) out.push({ kind: 'list', label: 'What to remember', items: tkLines })
+      else if (v.takeaway.trim()) out.push({ kind: 'text', label: 'What to remember', text: v.takeaway.trim() })
       if (src.length) out.push({ kind: 'sources', label: 'Sources', items: src.map(function (s) { return { who: s.who.trim(), title: s.title.trim() } }), note: v.srcnote.trim() })
       out.push({ kind: 'end', heading: ['Read the', 'full story'], text: v.closing || 'More myths on our Substack.', link: v.link, deco: 'trace' })
       if (TOPIC[v.category]) out.forEach(function (s) { s.accent = TOPIC[v.category].c })
