@@ -13,6 +13,7 @@ window.HB_DATA = (function () {
     { topic: 'Cardiology', level: 'easy', q: "During exercise, which of the following usually increases the most to meet the body's oxygen demands?", options: ['Heart rate only', 'Stroke volume only', 'Cardiac output', 'Blood pressure only'], answer: 2 },
     { topic: 'Cardiology', level: 'easy', q: 'How can you find out if you have high cholesterol?', options: ['You feel dizzy', 'Your skin changes', 'A blood test', 'You get chest pain every day'], answer: 2 },
     { topic: 'Psychology', level: 'medium', q: 'In psychology, what is cognitive dissonance?', options: ['Forgetting information that clashes with a belief', 'An unpleasant state from inconsistency between two or more elements in a cognitive system', 'Disliking someone who disagrees with you', 'Losing focus when switching tasks'], answer: 1, explain: { label: 'How it works', text: "It feels uncomfortable when your beliefs and your actions don't match, like knowing smoking is harmful but smoking anyway. People usually try to get rid of that feeling. Some tell themselves it's not that bad while others quit." } },
+    { topic: 'Neurology', level: 'medium', q: 'Which sleep stage has the most intense dreams?', options: ['Light sleep', 'Deep sleep', 'Falling asleep', 'REM sleep'], answer: 3 },
   ]
 
   // From the "Content Topics & Post Formats" document: what the team plans to write about.
