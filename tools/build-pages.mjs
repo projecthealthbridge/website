@@ -579,11 +579,10 @@ write('papers.html', page({
   current: 'library.html',
   title: 'Papers | Project HealthBridge',
   desc: 'Research papers and literature reviews from Project HealthBridge.',
-  body: `${head('Papers', 'Research papers and literature reviews. Each one opens on our Substack.')}
+  body: `${head('Papers', 'Research papers, literature reviews and case studies. Each one opens on our Substack.')}
 <section class="block"><div class="wrap">
-  <ul class="rows" data-articles data-kind="Literature review"></ul>
+  <ul class="rows" data-articles data-kind="Literature review,Case study"></ul>
   <p class="note" style="margin-top:1.25rem">The sources behind each paper are on the <a class="link" href="reading-list.html">reading list</a>.</p>
-  <div class="coming" style="margin-top:3rem"><span class="status">Coming later</span><h2>A case study on Phineas Gage</h2><p>It will be added here when it is finished.</p></div>
 </div></section>`,
 }))
 

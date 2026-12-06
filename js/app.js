@@ -109,7 +109,7 @@
   }
 
   function renderArticles(box, category, limit, kind) {
-    var list = feed.articles.filter(function (a) { return (!category || category === 'All' || a.category === category) && (!kind || a.kind === kind) })
+    var list = feed.articles.filter(function (a) { return (!category || category === 'All' || a.category === category) && (!kind || kind.split(',').indexOf(a.kind) !== -1) })
     if (limit) list = list.slice(0, limit)
     box.textContent = ''
     if (list.length === 0) {

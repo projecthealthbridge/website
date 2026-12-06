@@ -1,7 +1,15 @@
 /* Written by tools/update-articles.mjs from https://projecthealthbridge.substack.com/feed. Do not edit by hand: it is overwritten. */
 window.HB_ARTICLES = {
-  "updated": "2026-11-02T05:43:09.620Z",
+  "updated": "2026-12-06T05:23:47.967Z",
   "articles": [
+    {
+      "title": "Case Study: Phineas Gage",
+      "url": "https://projecthealthbridge.substack.com/p/case-study-phineas-gage",
+      "date": "2026-12-06",
+      "author": "Project HealthBridge",
+      "category": "Neurology",
+      "kind": "Case study"
+    },
     {
       "title": "Literature Review: Who Forms False Memories, and Why",
       "url": "https://projecthealthbridge.substack.com/p/literature-review-who-forms-false",

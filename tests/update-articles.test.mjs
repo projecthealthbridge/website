@@ -82,6 +82,8 @@ test('recognises the kind of post from words anywhere in the title, so no exact 
   assert.equal(detectKind('MythBuster: you only use 10 percent of your brain'), 'MythBuster')
   assert.equal(detectKind('Interview with a neurologist'), 'Interview')
   assert.equal(detectKind('Case of the month: Phineas Gage'), 'Case of the month')
+  assert.equal(detectKind('Case Study: Phineas Gage'), 'Case study')
+  assert.equal(categorise({ title: 'Case Study: Phineas Gage' }), 'Neurology')
   assert.equal(detectKind('What stress does to your brain'), '')
 })
 

@@ -45,7 +45,7 @@ export function detectAuthor(openingText) {
 // data/categories.json (slug: category) and that wins. Anything unmatched is "General".
 const RULES = [
   ['Cardiology', /\b(heart|cardi\w*|arrhythm\w*|cholesterol|blood pressure|pulse|circulat\w*)\b/i],
-  ['Neurology', /\b(brain|neuro\w*|sleep|stress|dopamine|sugar|glucose|cognit\w*|nervous)\b/i],
+  ['Neurology', /\b(brain|phineas gage|neuro\w*|sleep|stress|dopamine|sugar|glucose|cognit\w*|nervous)\b/i],
   ['Psychology', /\b(lonel\w*|memor(y|ies)|depress\w*|anxi\w*|mental|behaviou?r\w*|psycholog\w*|emotion\w*|trauma\w*|mood)\b/i],
 ]
 export function categorise({ title, slug = '' }, overrides = {}) {
@@ -60,6 +60,7 @@ export function categorise({ title, slug = '' }, overrides = {}) {
 // To set a kind yourself, add  "the-end-of-the-post-link": "Literature review"  to data/categories.json.
 export const KINDS = [
   ['Literature review', /\b(literature review|systematic review|review of the literature|research paper)\b/i],
+  ['Case study', /\bcase study\b/i],
   ['MythBuster', /\bmyth ?busters?\b|\bmyth of the week\b/i],
   ['Interview', /^interview\b|\binterview with\b/i],
   ['Case of the month', /\bcase of the month\b/i],
