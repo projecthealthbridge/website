@@ -22,6 +22,25 @@
 window.HB_WEEKLY = {
   entries: [
     {
+      date: '2026-12-09',
+      title: 'MythBuster: You can make up for lost sleep at the weekend',
+      author: 'Anirudh Shukla',
+      topic: 'Neurology',
+      claim: 'You can make up for lost sleep at the weekend.',
+      verdict: 'Partly true',
+      points: [
+        'Sleeping in does not fully undo a week of short sleep. In a lab study of 36 healthy adults, those who slept in at weekends still got worse at handling blood sugar once short nights came back. Their insulin sensitivity fell by about 9% to 27%.',
+        'In 1,877 teens (average age 13.5), those who slept in by up to 2 hours at weekends had fewer anxiety symptoms than those who did not, but sleeping in much longer was linked to more anxiety symptoms. This shows a link, not a cause, and it comes from a conference abstract, not a finished paper.',
+        'The American Academy of Sleep Medicine advises 8 to 10 hours a night for ages 13 to 18, and CDC data show only 23% of high school students get enough sleep on a school night.',
+      ],
+      remember: 'Sleeping in is not a refund, so regular sleep on school nights matters most.',
+      slides: ['assets/weekly/weekend-sleep/1.jpg', 'assets/weekly/weekend-sleep/2.jpg', 'assets/weekly/weekend-sleep/3.jpg', 'assets/weekly/weekend-sleep/4.jpg', 'assets/weekly/weekend-sleep/5.jpg', 'assets/weekly/weekend-sleep/6.jpg', 'assets/weekly/weekend-sleep/7.jpg', 'assets/weekly/weekend-sleep/8.jpg'],
+      sources: [
+        { label: 'Depner CM et al., Current Biology (2019). Ad libitum weekend recovery sleep fails to prevent metabolic dysregulation during a repeating pattern of insufficient sleep and weekend recovery sleep.', url: 'https://pubmed.ncbi.nlm.nih.gov/30827911/' },
+        { label: 'American Academy of Sleep Medicine and Sleep Research Society (2025). Study identifies the "sweet spot" for catch-up sleep by teens on weekends.', url: 'https://www.sleepmeeting.org/study-identifies-the-sweet-spot-for-catch-up-sleep-by-teens-on-weekends/' },
+      ],
+    },
+    {
       date: '2026-12-02',
       title: 'MythBuster: Heart attacks and cardiac arrests are the same thing',
       author: 'Anirudh Shukla',
