@@ -3,6 +3,13 @@ window.HB_ARTICLES = {
   "updated": "2026-12-06T05:23:47.967Z",
   "articles": [
     {
+      "title": "Energy Drinks and the Teenage Heart",
+      "url": "https://projecthealthbridge.substack.com/p/energy-drinks-and-the-teenage-heart",
+      "date": "2026-12-15",
+      "author": "Aditya Katakam",
+      "category": "Cardiology"
+    },
+    {
       "title": "Case Study: Phineas Gage",
       "url": "https://projecthealthbridge.substack.com/p/case-study-phineas-gage",
       "date": "2026-12-06",
