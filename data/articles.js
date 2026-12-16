@@ -1,12 +1,12 @@
 /* Written by tools/update-articles.mjs from https://projecthealthbridge.substack.com/feed. Do not edit by hand: it is overwritten. */
 window.HB_ARTICLES = {
-  "updated": "2026-12-06T05:23:47.967Z",
+  "updated": "2026-12-16T21:07:21.686Z",
   "articles": [
     {
       "title": "Energy Drinks and the Teenage Heart",
       "url": "https://projecthealthbridge.substack.com/p/energy-drinks-and-the-teenage-heart",
       "date": "2026-12-15",
-      "author": "Aditya Katakam",
+      "author": "Project HealthBridge",
       "category": "Cardiology"
     },
     {
