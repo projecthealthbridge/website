@@ -22,6 +22,24 @@
 window.HB_WEEKLY = {
   entries: [
     {
+      date: '2026-12-16',
+      title: 'MythBuster: Your brain cleans itself while you sleep',
+      author: 'Anirudh Shukla',
+      topic: 'Neurology',
+      claim: 'Your brain cleans itself while you sleep.',
+      verdict: 'Partly true',
+      points: [
+        'NIH reported a study of five volunteers having brain surgery. Scans showed the fluid flowing into brain tissue through channels around blood vessels.',
+        'A 2020 review says the system is much more active in sleep than when awake. It also says most findings come from mice, with little evidence in humans.',
+      ],
+      remember: 'Sleep may help your brain clear waste, but scientists need more studies in people.',
+      slides: ['assets/weekly/brain-sleep/1.jpg', 'assets/weekly/brain-sleep/2.jpg', 'assets/weekly/brain-sleep/3.jpg', 'assets/weekly/brain-sleep/4.jpg', 'assets/weekly/brain-sleep/5.jpg', 'assets/weekly/brain-sleep/6.jpg', 'assets/weekly/brain-sleep/7.jpg', 'assets/weekly/brain-sleep/8.jpg'],
+      sources: [
+        { label: 'Reynolds S, NIH Research Matters (2024). Brain waste-clearance system shown in people for first time.', url: 'https://www.nih.gov/news-events/nih-research-matters/brain-waste-clearance-system-shown-people-first-time' },
+        { label: 'Reddy OC, van der Werf YD, Brain Sciences (2020). The Sleeping Brain: Harnessing the Power of the Glymphatic System through Lifestyle Choices.', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7698404/' },
+      ],
+    },
+    {
       date: '2026-12-09',
       title: 'MythBuster: You can make up for lost sleep at the weekend',
       author: 'Anirudh Shukla',
