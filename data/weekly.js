@@ -142,7 +142,7 @@ window.HB_WEEKLY = {
       verdict: 'Myth',
       points: [
         'fMRI scans show that every part of the brain is active during different activities, though not all at once. Thousands of brain scans show activity moving through the whole brain, even when people try to think of nothing.',
-        'Even small areas of damage can cause serious problems. During epilepsy surgery, surgeons stimulate the brain to avoid harming key areas, and the stimulation never produces nothing.',
+        'Even small areas of damage can cause serious problems. During epilepsy surgery, surgeons stimulate the brain to avoid harming key areas. Some spots give no obvious response, but that does not mean they are unused.',
         'It is not clear how the myth started. Many writers trace it to Dale Carnegie’s 1936 book and a loose reading of William James, who never gave a 10% figure.',
       ],
       remember: 'You already use your whole brain. It can learn and adapt, but there is no hidden 90% waiting to be unlocked.',
