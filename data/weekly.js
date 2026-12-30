@@ -22,6 +22,24 @@
 window.HB_WEEKLY = {
   entries: [
     {
+      date: '2026-12-23',
+      title: 'MythBuster: Cramming the night before is a good way to learn',
+      author: 'Anirudh Shukla',
+      topic: 'Psychology',
+      claim: 'Cramming the night before is a good way to learn.',
+      verdict: 'Partly true',
+      points: [
+        'In flashcard experiments with university students, spreading study out beat cramming on the last day before the test. Spacing was better for 90% of the people in the study.',
+        'After the first session, 72% of people believed cramming had worked better. In one experiment, spaced items scored 65% against 34% for crammed ones.',
+      ],
+      remember: 'Cramming is better than not studying, but the same hours spread across days work better.',
+      slides: ['assets/weekly/cramming/1.jpg', 'assets/weekly/cramming/2.jpg', 'assets/weekly/cramming/3.jpg', 'assets/weekly/cramming/4.jpg', 'assets/weekly/cramming/5.jpg', 'assets/weekly/cramming/6.jpg', 'assets/weekly/cramming/7.jpg', 'assets/weekly/cramming/8.jpg'],
+      sources: [
+        { label: 'Kornell N, Applied Cognitive Psychology (2009). Optimising learning using flashcards: Spacing is more effective than cramming.', url: 'https://onlinelibrary.wiley.com/doi/10.1002/acp.1537' },
+        { label: 'Dunlosky J et al., Psychological Science in the Public Interest (2013). Improving students\' learning with effective learning techniques.', url: 'https://pubmed.ncbi.nlm.nih.gov/26173288/' },
+      ],
+    },
+    {
       date: '2026-12-16',
       title: 'MythBuster: Your brain cleans itself while you sleep',
       author: 'Anirudh Shukla',
