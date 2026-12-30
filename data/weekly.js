@@ -22,6 +22,25 @@
 window.HB_WEEKLY = {
   entries: [
     {
+      date: '2026-12-30',
+      title: 'MythBuster: People are left-brained or right-brained',
+      author: 'Anirudh Shukla',
+      topic: 'Neurology',
+      claim: 'People are left-brained or right-brained.',
+      verdict: 'Myth',
+      points: [
+        'Researchers studied resting brain scans of 1,011 people aged 7 to 29. They found no sign that people have a stronger left or right brain network overall.',
+        'In most people, language is handled mostly on the left, and some attention networks lean to the right. That still does not make a person left-brained or right-brained.',
+      ],
+      remember: 'You are not left-brained or right-brained. You use both sides of your brain.',
+      slides: ['assets/weekly/left-brain/1.jpg', 'assets/weekly/left-brain/2.jpg', 'assets/weekly/left-brain/3.jpg', 'assets/weekly/left-brain/4.jpg', 'assets/weekly/left-brain/5.jpg', 'assets/weekly/left-brain/6.jpg', 'assets/weekly/left-brain/7.jpg', 'assets/weekly/left-brain/8.jpg'],
+      sources: [
+        { label: 'Nielsen JA et al., PLOS ONE (2013). An evaluation of the left-brain vs. right-brain hypothesis with resting state functional connectivity magnetic resonance imaging.', url: 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0071275' },
+        { label: 'University of Utah Health (2013). Think you are right-brained or left-brained? Think again.', url: 'https://uofuhealth.utah.edu/newsroom/news/2013/no-evidence-right-brained-vs-left-brained' },
+        { label: 'OpenStax, Psychology 2e, section 3.4: The brain and spinal cord.', url: 'https://openstax.org/books/psychology-2e/pages/3-4-the-brain-and-spinal-cord' },
+      ],
+    },
+    {
       date: '2026-12-23',
       title: 'MythBuster: Cramming the night before is a good way to learn',
       author: 'Anirudh Shukla',
